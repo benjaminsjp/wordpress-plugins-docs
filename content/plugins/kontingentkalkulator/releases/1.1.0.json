@@ -1,0 +1,19 @@
+{
+	"$schema": "../../../../schemas/release.schema.json",
+	"releaseDate": "2026-11-27",
+	"channel": "stable",
+	"requirements": {
+		"wordpress": { "min": "6.6" },
+		"php": { "min": "8.1" },
+		"flatsome": { "min": "3.18.0" }
+	},
+	"download": {
+		"sha256": "bdac08b64835b1c51b2cbb96e8f79361082a4c8f7700461da36991eb8d742e2b"
+	},
+	"changelog": {
+		"added": [
+			"Fordelskalkulator som UX Builder-element, der besøkende huker av fordeler og ser årlig sparing.",
+			"Admin-fane for kategorier og fordeler, med standardavhuking, eksklusive grupper, flere avsnitt og valgfri lenke med chevron-ikon."
+		]
+	}
+}
