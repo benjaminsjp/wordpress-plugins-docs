@@ -132,28 +132,32 @@
   }
 }
 
+.mdx-content {
+  @apply text-muted-foreground;
+}
+
 .mdx-content h1 {
-  @apply font-heading scroll-mt-24 text-4xl font-semibold tracking-tight;
+  @apply font-heading scroll-mt-24 text-4xl font-semibold tracking-tight text-foreground;
 }
 
 .mdx-content h2 {
-  @apply font-heading scroll-mt-24 text-3xl font-semibold tracking-tight;
+  @apply font-heading scroll-mt-24 text-3xl font-semibold tracking-tight text-foreground;
 }
 
 .mdx-content h3 {
-  @apply font-heading scroll-mt-24 text-xl font-semibold tracking-tight;
+  @apply font-heading scroll-mt-24 text-xl font-semibold tracking-tight text-foreground;
 }
 
 .mdx-content h4 {
-  @apply font-heading scroll-mt-24 text-lg font-semibold tracking-tight;
+  @apply font-heading scroll-mt-24 text-lg font-semibold tracking-tight text-foreground;
 }
 
 .mdx-content h5 {
-  @apply font-heading scroll-mt-24 text-base font-semibold tracking-tight;
+  @apply font-heading scroll-mt-24 text-base font-semibold tracking-tight text-foreground;
 }
 
 .mdx-content h6 {
-  @apply font-heading scroll-mt-24 text-sm font-semibold tracking-tight uppercase;
+  @apply font-heading scroll-mt-24 text-sm font-semibold tracking-tight text-foreground uppercase;
 }
 
 .mdx-content ul {

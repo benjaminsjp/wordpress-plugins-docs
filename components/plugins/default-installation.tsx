@@ -1,14 +1,15 @@
+import { MdxProse } from "@/components/mdx/prose"
 import { strings } from "@/lib/strings"
 
 export function DefaultInstallation() {
   return (
-    <div className="flex flex-col gap-3">
+    <MdxProse>
       <p>{strings.plugins.defaultInstallIntro}</p>
-      <ol className="flex list-decimal flex-col gap-2 pl-5">
+      <ol>
         {strings.plugins.defaultInstallSteps.map((step) => (
           <li key={step}>{step}</li>
         ))}
       </ol>
-    </div>
+    </MdxProse>
   )
 }
