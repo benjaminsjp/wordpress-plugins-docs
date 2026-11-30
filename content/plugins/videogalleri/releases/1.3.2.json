@@ -1,0 +1,27 @@
+{
+	"$schema": "../../../../schemas/release.schema.json",
+	"releaseDate": "2026-11-30",
+	"channel": "stable",
+	"requirements": {
+		"wordpress": {
+			"min": "6.4"
+		},
+		"php": {
+			"min": "8.1"
+		},
+		"flatsome": {
+			"min": "3.18.0"
+		}
+	},
+	"dependencies": [],
+	"download": {
+		"sha256": "a19ddb74ff143f5c2e35c1bb24c3bb8691ebc7fc3f83e0d670a233632114ce10"
+	},
+	"changelog": {
+		"added": [
+			"Videoer kan hukes av fra Videogalleri-listen. Eksisterende videoer vises til de hukes av.",
+			"Lenkeknappen på videoundersiden viser Les mer. Knappetekst på videoen kan overstyre det.",
+			"Videoundersiden bruker den samme spilleren. Avrunding og kontrollfarge settes under Videosider i innstillingene."
+		]
+	}
+}
