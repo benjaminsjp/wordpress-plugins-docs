@@ -1,0 +1,29 @@
+{
+	"$schema": "../../../../schemas/release.schema.json",
+	"releaseDate": "2026-11-30",
+	"channel": "stable",
+	"requirements": {
+		"wordpress": {
+			"min": "6.4"
+		},
+		"php": {
+			"min": "8.1"
+		},
+		"flatsome": {
+			"min": "3.18.0"
+		}
+	},
+	"dependencies": [],
+	"download": {
+		"sha256": "a6584525a081f9b99ec826b3afbebd0b418057290f941cec0502eac698bf3bad"
+	},
+	"changelog": {
+		"added": [
+			"En video kan knyttes til flere prosjekter eller sider. Hver kobling kan ha egen knappetekst, eller skjules uten å fjerne koblingen.",
+			"Fullskjerm-letterbox bruker samme radial-gradient som spilleren."
+		],
+		"fixed": [
+			"Fullskjerm viser hele bildet uten beskjæring, med kontrollene synlige nederst på skjermen."
+		]
+	}
+}
