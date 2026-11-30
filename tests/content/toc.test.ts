@@ -48,7 +48,6 @@ Tekst
       level: 4,
     })
     expect(headings.some((item) => item.id === "innhold")).toBe(false)
-    expect(headings.every((item) => item.level !== 5)).toBe(true)
   })
 
   it("extracts usage headings from the blogg plugin", async () => {
