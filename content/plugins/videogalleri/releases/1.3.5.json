@@ -1,0 +1,25 @@
+{
+	"$schema": "../../../../schemas/release.schema.json",
+	"releaseDate": "2026-11-30",
+	"channel": "stable",
+	"requirements": {
+		"wordpress": {
+			"min": "6.4"
+		},
+		"php": {
+			"min": "8.1"
+		},
+		"flatsome": {
+			"min": "3.18.0"
+		}
+	},
+	"dependencies": [],
+	"download": {
+		"sha256": "d3350549030713c6a141f0f29ac8efbe2d90e00ddd07cf43928aee21cab3fde4"
+	},
+	"changelog": {
+		"added": [
+			"Videospiller kan velge konkret video når flere videoer er knyttet til samme side."
+		]
+	}
+}
