@@ -15,7 +15,7 @@ export function extractMdxHeadings(source: string): TocItem[] {
       continue
     }
 
-    const match = /^(#{2,3})\s+(.+)$/.exec(trimmed)
+    const match = /^(#{2,4})\s+(.+)$/.exec(trimmed)
     if (!match) {
       continue
     }
@@ -29,10 +29,11 @@ export function extractMdxHeadings(source: string): TocItem[] {
       continue
     }
 
+    const depth = match[1].length
     items.push({
       id: headingId(title),
       title,
-      level: match[1].length === 3 ? 3 : 2,
+      level: depth === 4 ? 4 : depth === 3 ? 3 : 2,
     })
   }
 

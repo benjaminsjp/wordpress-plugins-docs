@@ -4,10 +4,10 @@ import { strings } from "@/lib/strings"
 export type TocItem = {
   id: string
   title: string
-  level: 2 | 3
+  level: 2 | 3 | 4
 }
 
-export function tocItem(title: string, level: 2 | 3 = 2): TocItem {
+export function tocItem(title: string, level: 2 | 3 | 4 = 2): TocItem {
   return { id: headingId(title), title, level }
 }
 
@@ -41,7 +41,9 @@ export function buildPluginToc(options: {
   if (options.hasUsage) {
     items.push(tocItem(strings.plugins.usage))
     items.push(
-      ...(options.usageHeadings ?? []).filter((item) => item.level === 3)
+      ...(options.usageHeadings ?? []).filter(
+        (item) => item.level === 3 || item.level === 4
+      )
     )
   }
 
@@ -71,7 +73,9 @@ export function buildSnippetToc(options: {
   if (options.hasNotes) {
     items.push(tocItem(strings.snippets.notes))
     items.push(
-      ...(options.notesHeadings ?? []).filter((item) => item.level === 3)
+      ...(options.notesHeadings ?? []).filter(
+        (item) => item.level === 3 || item.level === 4
+      )
     )
   }
 

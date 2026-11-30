@@ -186,7 +186,7 @@ export function PluginGrid({
 
 function FilterScroller({ children }: { children: ReactNode }) {
   return (
-    <div className="no-scrollbar -mx-6 w-auto min-w-0 overflow-x-auto overscroll-x-contain px-6">
+    <div className="no-scrollbar -mx-6 min-w-0 overflow-x-auto overscroll-x-contain px-6">
       {children}
     </div>
   )

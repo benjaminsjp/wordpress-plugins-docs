@@ -8,11 +8,11 @@ import { cn } from "@/lib/utils"
 const VISIBLE_RATIO = 0.9
 
 function lineOffset(level: TocItem["level"]): number {
-  return level === 3 ? 16 : 8
+  return 8 + (level - 2) * 8
 }
 
 function textOffset(level: TocItem["level"]): number {
-  return level === 3 ? 32 : 20
+  return 20 + (level - 2) * 12
 }
 
 type ItemPosition = {

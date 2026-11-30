@@ -1,17 +1,17 @@
-import { Fragment } from "react"
+import { DownloadIcon } from "lucide-react"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table"
+  Card,
+  CardContent,
+  CardDescription,
+  CardTitle,
+} from "@/components/ui/card"
 import { CopyButton } from "@/components/code/copy-button"
 import { Changelog, hasChangelogContent } from "@/components/plugins/changelog"
 import type { PluginRecord } from "@/lib/content/load-plugins"
+import { selectLatestRelease } from "@/lib/content/versions"
 import { formatDate } from "@/lib/format"
 import {
   changelogFileUrl,
@@ -22,135 +22,167 @@ import { strings } from "@/lib/strings"
 
 export function ReleaseTable({ plugin }: { plugin: PluginRecord }) {
   const releases = sortReleasesNewestFirst(plugin.releases, plugin.versionScheme)
+  const latest = selectLatestRelease(plugin.releases, plugin.versionScheme)
 
   return (
-    <Table>
-      <TableHeader>
-        <TableRow>
-          <TableHead>{strings.plugins.versionColumn}</TableHead>
-          <TableHead>{strings.plugins.dateColumn}</TableHead>
-          <TableHead>{strings.plugins.channelColumn}</TableHead>
-          <TableHead>{strings.plugins.wordpress}</TableHead>
-          <TableHead>{strings.plugins.php}</TableHead>
-          <TableHead>{strings.plugins.flatsome}</TableHead>
-          <TableHead>{strings.plugins.downloadAsset}</TableHead>
-          <TableHead>{strings.plugins.sha256}</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {releases.map((release) => {
-          const anchor = versionAnchor(release.version)
-          const fileUrl = changelogFileUrl(plugin, release)
-          return (
-            <Fragment key={release.version}>
-              <TableRow id={anchor}>
-                <TableCell>
-                  <a href={`#${anchor}`} className="font-medium underline-offset-3 hover:underline">
-                    {strings.version(release.version)}
-                  </a>
-                </TableCell>
-                <TableCell>{formatDate(release.releaseDate)}</TableCell>
-                <TableCell>
+    <div className="flex flex-col gap-4">
+      {releases.map((release) => {
+        const anchor = versionAnchor(release.version)
+        const fileUrl = changelogFileUrl(plugin, release)
+        const showChangelog = hasChangelogContent(release, fileUrl)
+        const isLatest = latest?.version === release.version
+        const extras = release.resolved.extras
+
+        return (
+          <Card
+            key={release.version}
+            id={anchor}
+            className="gap-0 border-t-2 border-t-chart-3 py-0"
+          >
+            <CardContent className="flex flex-col gap-6 py-(--card-spacing) md:flex-row md:items-start md:justify-between">
+              <div className="flex min-w-0 flex-1 flex-col gap-4">
+                <div className="flex flex-col gap-1.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <Badge variant={release.channel === "beta" ? "secondary" : "outline"}>
-                      {strings.plugins.channel[release.channel]}
-                    </Badge>
-                    {release.yanked ? (
-                      <Badge variant="destructive">{strings.plugins.yanked}</Badge>
-                    ) : null}
-                  </div>
-                </TableCell>
-                <TableCell>
-                  {strings.plugins.minLabel(release.requirements.wordpress.min)}
-                </TableCell>
-                <TableCell>
-                  {strings.plugins.minLabel(release.requirements.php.min)}
-                </TableCell>
-                <TableCell>
-                  {release.requirements.flatsome
-                    ? strings.plugins.minLabel(release.requirements.flatsome.min)
-                    : "—"}
-                </TableCell>
-                <TableCell>
-                  <div className="flex flex-col gap-1">
-                    <a
-                      href={release.resolved.downloadUrl}
-                      className="underline-offset-3 hover:underline"
-                    >
-                      {strings.plugins.downloadAsset}
-                    </a>
-                    {release.resolved.extras.map((extra) => (
+                    <CardTitle className="text-xl font-semibold">
                       <a
-                        key={extra.id}
-                        href={extra.downloadUrl}
+                        href={`#${anchor}`}
                         className="underline-offset-3 hover:underline"
                       >
-                        {extra.label}
+                        {strings.version(release.version)}
                       </a>
-                    ))}
-                    <a
-                      href={release.resolved.releasePageUrl}
-                      className="text-muted-foreground underline-offset-3 hover:underline"
-                    >
-                      {strings.plugins.releasePage}
-                    </a>
-                  </div>
-                </TableCell>
-                <TableCell>
-                  <div className="flex flex-col gap-2">
-                    <ShaDigest
-                      hash={release.download?.sha256}
-                      label={
-                        release.resolved.extras.length > 0
-                          ? strings.plugins.downloadAsset
-                          : undefined
+                    </CardTitle>
+                    <Badge
+                      variant={
+                        release.channel === "beta" ? "secondary" : "outline"
                       }
-                    />
-                    {release.resolved.extras.map((extra) => (
-                      <ShaDigest
-                        key={extra.id}
-                        hash={extra.sha256}
-                        label={extra.label}
-                      />
-                    ))}
+                    >
+                      {strings.plugins.channel[release.channel]}
+                    </Badge>
+                    {isLatest ? (
+                      <Badge variant="default">{strings.plugins.latestBadge}</Badge>
+                    ) : null}
+                    {release.yanked ? (
+                      <Badge variant="destructive">
+                        {strings.plugins.yanked}
+                      </Badge>
+                    ) : null}
                   </div>
-                </TableCell>
-              </TableRow>
-              {hasChangelogContent(release, fileUrl) ? (
-                <TableRow>
-                  <TableCell colSpan={8}>
-                    <Accordion>
-                      <AccordionItem value={release.version}>
-                        <AccordionTrigger>{strings.plugins.changelog}</AccordionTrigger>
-                        <AccordionContent>
-                          <Changelog release={release} fileUrl={fileUrl} />
-                        </AccordionContent>
-                      </AccordionItem>
-                    </Accordion>
-                  </TableCell>
-                </TableRow>
-              ) : null}
-            </Fragment>
-          )
-        })}
-      </TableBody>
-    </Table>
+                  <CardDescription>
+                    {formatDate(release.releaseDate)}
+                  </CardDescription>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button
+                    render={<a href={release.resolved.downloadUrl} />}
+                    nativeButton={false}
+                  >
+                    <DownloadIcon data-icon="inline-start" />
+                    {strings.plugins.downloadZip}
+                  </Button>
+                  {extras.map((extra) => (
+                    <Button
+                      key={extra.id}
+                      variant="outline"
+                      render={<a href={extra.downloadUrl} />}
+                      nativeButton={false}
+                    >
+                      {extra.label}
+                    </Button>
+                  ))}
+                  <Button
+                    variant="ghost"
+                    render={
+                      <a
+                        href={release.resolved.releasePageUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                      />
+                    }
+                    nativeButton={false}
+                  >
+                    {strings.plugins.releasePage}
+                  </Button>
+                </div>
+              </div>
+              <div className="flex shrink-0 flex-col gap-4 md:items-end">
+                <div className="flex gap-6">
+                  <RequirementStat
+                    label={strings.plugins.wordpress}
+                    value={strings.plugins.minLabel(
+                      release.requirements.wordpress.min
+                    )}
+                  />
+                  <RequirementStat
+                    label={strings.plugins.php}
+                    value={strings.plugins.minLabel(
+                      release.requirements.php.min
+                    )}
+                  />
+                </div>
+                <div className="flex flex-col gap-2 md:items-end">
+                  <ShaDigest
+                    hash={release.download?.sha256}
+                    label={
+                      extras.length > 0
+                        ? strings.plugins.downloadAsset
+                        : strings.plugins.sha256
+                    }
+                  />
+                  {extras.map((extra) => (
+                    <ShaDigest
+                      key={extra.id}
+                      hash={extra.sha256}
+                      label={extra.label}
+                    />
+                  ))}
+                </div>
+              </div>
+            </CardContent>
+            {showChangelog ? (
+              <Accordion className="rounded-none border-0 border-t">
+                <AccordionItem value={release.version}>
+                  <AccordionTrigger>
+                    {strings.plugins.changelog}
+                  </AccordionTrigger>
+                  <AccordionContent className="min-w-0 whitespace-normal">
+                    <Changelog release={release} fileUrl={fileUrl} />
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            ) : null}
+          </Card>
+        )
+      })}
+    </div>
+  )
+}
+
+function RequirementStat({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex flex-col gap-0.5">
+      <span className="text-xs tracking-wide text-muted-foreground uppercase">
+        {label}
+      </span>
+      <span className="font-medium">{value}</span>
+    </div>
   )
 }
 
 function ShaDigest({ hash, label }: { hash?: string; label?: string }) {
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex items-center gap-2">
       {label ? (
-        <span className="text-xs text-muted-foreground">{label}</span>
+        <span className="text-xs text-muted-foreground uppercase">{label}</span>
       ) : null}
       {hash ? (
-        <div className="flex items-center gap-2">
+        <>
           <code className="max-w-28 truncate font-mono text-xs">{hash}</code>
           <CopyButton text={hash} label={strings.plugins.copySha} />
-        </div>
+        </>
       ) : (
-        <span>—</span>
+        <span className="text-xs text-muted-foreground">
+          {strings.plugins.shaMissing}
+        </span>
       )}
     </div>
   )

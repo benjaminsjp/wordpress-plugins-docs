@@ -34,7 +34,7 @@ function MdxHeading({
   as: Tag,
   children,
 }: {
-  as: "h2" | "h3"
+  as: "h2" | "h3" | "h4"
   children?: ReactNode
 }) {
   const id = headingId(nodeText(children))
@@ -81,6 +81,7 @@ const components: MDXComponents = {
   pre: MdxPre,
   h2: ({ children }) => <MdxHeading as="h2">{children}</MdxHeading>,
   h3: ({ children }) => <MdxHeading as="h3">{children}</MdxHeading>,
+  h4: ({ children }) => <MdxHeading as="h4">{children}</MdxHeading>,
   table: Table,
   thead: TableHeader,
   tbody: TableBody,

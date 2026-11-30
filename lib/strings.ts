@@ -172,6 +172,9 @@ export const strings = {
       beta: "Beta",
     },
     yanked: "Tilbaketrukket",
+    latestBadge: "Nyeste",
+    downloadZip: "Last ned ZIP",
+    shaMissing: "Ikke oppgitt",
     noReleasesTitle: "Ingen versjoner ennå",
     noReleasesDescription:
       "Legg til en fil under content/plugins/<slug>/releases og publiser ZIP-en som GitHub Release.",

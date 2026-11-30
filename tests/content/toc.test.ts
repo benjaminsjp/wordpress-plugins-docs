@@ -8,7 +8,7 @@ import { strings } from "@/lib/strings"
 import { buildPluginToc, buildSnippetToc } from "@/lib/toc"
 
 describe("extractMdxHeadings", () => {
-  it("reads h2 and h3 and skips fenced code", () => {
+  it("reads h2 through h4, skips fenced code and h5", () => {
     expect(
       extractMdxHeadings(`## Oversikt
 
@@ -21,11 +21,34 @@ Tekst
 ### Filter i wp-admin
 
 #### For dyp
+
+##### Hoppes over
 `)
     ).toEqual([
       { id: "oversikt", title: "Oversikt", level: 2 },
       { id: "filter-i-wp-admin", title: "Filter i wp-admin", level: 3 },
+      { id: "for-dyp", title: "For dyp", level: 4 },
     ])
+  })
+
+  it("includes videogalleri h4 usage headings and skips h5", async () => {
+    const source = await readFile(
+      path.join(CONTENT_ROOT, "plugins/videogalleri/docs/usage.mdx"),
+      "utf8"
+    )
+    const headings = extractMdxHeadings(source)
+    expect(headings).toContainEqual({
+      id: "ux-builder",
+      title: "UX Builder",
+      level: 3,
+    })
+    expect(headings).toContainEqual({
+      id: "videospiller",
+      title: "Videospiller",
+      level: 4,
+    })
+    expect(headings.some((item) => item.id === "innhold")).toBe(false)
+    expect(headings.every((item) => item.level !== 5)).toBe(true)
   })
 
   it("extracts usage headings from the blogg plugin", async () => {
@@ -50,7 +73,9 @@ describe("buildPluginToc", () => {
       hasOverview: true,
       hasUsage: true,
       hasRelated: false,
-      usageHeadings: extractMdxHeadings("### Filter i wp-admin\n"),
+      usageHeadings: extractMdxHeadings(
+        "### Filter i wp-admin\n#### Avansert filter\n##### Skjult\n"
+      ),
     })
     expect(toc.map((item) => item.id)).toEqual([
       slugify(strings.plugins.requirements),
@@ -60,6 +85,7 @@ describe("buildPluginToc", () => {
       slugify(strings.plugins.installation),
       slugify(strings.plugins.usage),
       "filter-i-wp-admin",
+      "avansert-filter",
       slugify(strings.plugins.versions),
     ])
   })
