@@ -1,0 +1,28 @@
+{
+	"$schema": "../../../../schemas/release.schema.json",
+	"releaseDate": "2026-11-30",
+	"channel": "stable",
+	"requirements": {
+		"wordpress": {
+			"min": "6.4"
+		},
+		"php": {
+			"min": "8.1"
+		},
+		"flatsome": {
+			"min": "3.18.0"
+		}
+	},
+	"dependencies": [],
+	"download": {
+		"sha256": "362457818c057fdd69ed2cf47a4cf3599cfe5f0a5c320b67b48afebcc4a865fa"
+	},
+	"changelog": {
+		"added": [
+			"En video kan knyttes til flere prosjekter eller sider. Hver kobling kan ha egen knappetekst, eller skjules uten å fjerne koblingen."
+		],
+		"fixed": [
+			"Fullskjerm viser hele bildet uten beskjæring, med kontrollene synlige nederst på skjermen."
+		]
+	}
+}
