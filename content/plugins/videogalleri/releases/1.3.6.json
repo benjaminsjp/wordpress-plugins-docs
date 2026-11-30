@@ -1,0 +1,25 @@
+{
+	"$schema": "../../../../schemas/release.schema.json",
+	"releaseDate": "2026-11-30",
+	"channel": "stable",
+	"requirements": {
+		"wordpress": {
+			"min": "6.4"
+		},
+		"php": {
+			"min": "8.1"
+		},
+		"flatsome": {
+			"min": "3.18.0"
+		}
+	},
+	"dependencies": [],
+	"download": {
+		"sha256": "18cf65b5b9d41ddc5a2eb9e5b0b2ecfcf929baf047f4a5f7005314bf22c72e27"
+	},
+	"changelog": {
+		"added": [
+			"Videospiller viser bare videoer knyttet til siden du redigerer, ikke hele biblioteket."
+		]
+	}
+}

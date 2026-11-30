@@ -79,7 +79,7 @@ Shortcodes kan brukes i teksteditoren, shortcode-elementer eller andre steder p�
 | `[videogalleri_video video_id="456" tittel="ja" info="ja" lenke="ja"]` | Viser en bestemt video med valgfri tittel, informasjon og lenke. |
 | `[videogalleri_spiller kilde="https://…"]`                             | Viser en frittstående videospiller med egendefinert kilde.       |
 | `[videogalleri_spiller kildetype="koblet"]`                            | Viser video koblet til gjeldende side.                           |
-| `[videogalleri_spiller kildetype="koblet" video_id="456"]`             | Viser en bestemt video fra videogalleriet.                       |
+| `[videogalleri_spiller kildetype="koblet" video_id="456"]`             | Viser en valgt video knyttet til siden.                          |
 
 > **Tips:** Bytt ut ID-verdiene i eksemplene med ID-en til videoen eller innholdet du ønsker å vise.
 
@@ -101,7 +101,7 @@ Du kan også filtrere galleriet slik at det kun viser videoer som er knyttet til
 
 Videospiller-elementet brukes til å vise én enkelt video direkte på en side.
 
-Du kan velge mellom en egendefinert videolenke eller en video fra videogalleriet.
+Du kan velge mellom en egendefinert videolenke eller en video som er koblet til siden.
 
 ###### Innhold
 
@@ -111,9 +111,8 @@ Velg hvor videoen skal hentes fra.
 
 - **Egendefinert lenke:** Bruk en YouTube-, Vimeo-, Kontainer- eller MP4-lenke.
 - **Video koblet til siden:** Hent en video som er koblet til siden eller innlegget.
-- **Video fra videogalleriet:** Velg en bestemt video fra pluginens videobibliotek.
 
-Når du velger en video fra biblioteket, kan du velge hvilken video som skal vises. Hvis du ikke velger en bestemt video, brukes den første videoen som er koblet til siden.
+Feltet **Video** viser bare videoer knyttet til siden du redigerer. Tomt felt bruker den første. To spillere på samme side kan derfor peke på hver sin video.
 
 ###### Avspilling
 
