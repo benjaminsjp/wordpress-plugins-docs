@@ -1,0 +1,25 @@
+{
+	"$schema": "../../../../schemas/release.schema.json",
+	"releaseDate": "2026-11-30",
+	"channel": "stable",
+	"requirements": {
+		"wordpress": {
+			"min": "6.4"
+		},
+		"php": {
+			"min": "8.1"
+		},
+		"flatsome": {
+			"min": "3.18.0"
+		}
+	},
+	"dependencies": [],
+	"download": {
+		"sha256": "2f914c2759f0ebc7d1672c4bbf801b52be7f6c6cc4bfab26e7e85332049c2a92"
+	},
+	"changelog": {
+		"added": [
+			"Videospiller kan vise videoen som er koblet til siden, i tillegg til en egendefinert lenke."
+		]
+	}
+}
