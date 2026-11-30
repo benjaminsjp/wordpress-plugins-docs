@@ -1,0 +1,26 @@
+{
+	"$schema": "../../../../schemas/release.schema.json",
+	"releaseDate": "2026-11-30",
+	"channel": "stable",
+	"requirements": {
+		"wordpress": {
+			"min": "6.4"
+		},
+		"php": {
+			"min": "8.1"
+		},
+		"flatsome": {
+			"min": "3.18.0"
+		}
+	},
+	"dependencies": [],
+	"download": {
+		"sha256": "b4cacb10488dc8f02ba7bb402a531666b9caf4955b21f097a97711efdb089c76"
+	},
+	"changelog": {
+		"added": [
+			"Fullskjerm viser hele bildet i Firefox, uten at 16:9-boksen klipper som cover.",
+			"Fullskjermknappen bruker iOS sitt video-API der Fullscreen API ikke finnes."
+		]
+	}
+}
