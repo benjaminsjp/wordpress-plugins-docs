@@ -1,0 +1,26 @@
+{
+	"$schema": "../../../../schemas/release.schema.json",
+	"releaseDate": "2026-12-01",
+	"channel": "stable",
+	"requirements": {
+		"wordpress": {
+			"min": "6.4"
+		},
+		"php": {
+			"min": "8.1"
+		},
+		"flatsome": {
+			"min": "3.18.0"
+		}
+	},
+	"dependencies": [],
+	"download": {
+		"sha256": "6c53ff91856668aef32fe8327f55cfee58c43998de86d6e639a5343c55e00b0b"
+	},
+	"changelog": {
+		"changed": [
+			"Play-knapp på cover matcher videogalleriet.",
+			"Fylt play/pause-ikon i kontrollinjen."
+		]
+	}
+}
