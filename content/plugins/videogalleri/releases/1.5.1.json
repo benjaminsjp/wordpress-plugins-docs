@@ -1,0 +1,30 @@
+{
+	"$schema": "../../../../schemas/release.schema.json",
+	"releaseDate": "2026-12-01",
+	"channel": "stable",
+	"requirements": {
+		"wordpress": {
+			"min": "6.4"
+		},
+		"php": {
+			"min": "8.1"
+		},
+		"flatsome": {
+			"min": "3.18.0"
+		}
+	},
+	"dependencies": [],
+	"download": {
+		"sha256": "8bc6939048b6e074db9087c3ceabf9c4ddbe8adecfe74266f45654df605e7432"
+	},
+	"changelog": {
+		"added": [
+			"Spinner mens videoen laster."
+		],
+		"fixed": [
+			"Bedre buffering ved start av videofiler.",
+			"Utvalgt bilde som cover uten svarte kanter.",
+			"Glattere progress-bar."
+		]
+	}
+}
