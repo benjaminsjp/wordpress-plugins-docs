@@ -1,0 +1,28 @@
+{
+	"$schema": "../../../../schemas/release.schema.json",
+	"releaseDate": "2026-12-01",
+	"channel": "stable",
+	"requirements": {
+		"wordpress": {
+			"min": "6.4"
+		},
+		"php": {
+			"min": "8.1"
+		},
+		"flatsome": {
+			"min": "3.18.0"
+		}
+	},
+	"dependencies": [],
+	"download": {
+		"sha256": "0d0e9eb73d2aae5c872bb97fb42fe94ba875b8a3efe8e20ea0be526dbfc91a1e"
+	},
+	"changelog": {
+		"added": [
+			"Motion-editor for videoer (samme skall som Innstillinger).",
+			"Utvalgt bilde vises som poster på MP4 og Kontainer.",
+			"Sidebar med Legg til ny video og Innstillinger.",
+			"Permalenke kan redigeres og lagres."
+		]
+	}
+}
