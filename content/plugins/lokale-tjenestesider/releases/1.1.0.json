@@ -1,0 +1,23 @@
+{
+	"$schema": "../../../../schemas/release.schema.json",
+	"releaseDate": "2026-12-07",
+	"channel": "stable",
+	"requirements": {
+		"wordpress": {
+			"min": "6.0"
+		},
+		"php": {
+			"min": "7.4"
+		}
+	},
+	"download": {
+		"sha256": "8457a203f5088a9736f146e54a79b975ebfce097e861f1286cd34ea2deed03a0"
+	},
+	"changelog": {
+		"added": [
+			"FAQ ligger per tjeneste på fylket. Kommunene har ikke egen FAQ.",
+			"Referanseprosjekter fra Prosjektgalleri, med manuelle valg og automatisk påfyll fra tjeneste og lokasjon.",
+			"Nesten like lokasjonsnavn kan treffe automatisk, og editoren viser treffet."
+		]
+	}
+}
