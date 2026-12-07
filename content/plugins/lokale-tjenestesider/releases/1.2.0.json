@@ -1,0 +1,23 @@
+{
+	"$schema": "../../../../schemas/release.schema.json",
+	"releaseDate": "2026-12-07",
+	"channel": "stable",
+	"requirements": {
+		"wordpress": {
+			"min": "6.0"
+		},
+		"php": {
+			"min": "7.4"
+		}
+	},
+	"download": {
+		"sha256": "e5ecdccf566e665df4ab0061c54ef2853c7c3e6100ec684cd60877e5d05948a3"
+	},
+	"changelog": {
+		"added": [
+			"Referanseprosjekter velges med søk, og valgte rader vises som kort.",
+			"Kontaktpersoner kan forhåndsmerke et filter når visningen er alle med filter.",
+			"Flatsome-advarselen vises bare når temaet faktisk mangler."
+		]
+	}
+}
