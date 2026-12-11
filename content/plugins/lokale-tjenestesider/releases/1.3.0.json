@@ -1,0 +1,22 @@
+{
+	"$schema": "../../../../schemas/release.schema.json",
+	"releaseDate": "2026-12-11",
+	"channel": "stable",
+	"requirements": {
+		"wordpress": {
+			"min": "6.0"
+		},
+		"php": {
+			"min": "7.4"
+		}
+	},
+	"download": {
+		"sha256": "fa75252d39deb7dd6207feed5cfd6391f2f9abcf8d7db3d21c89e60eb6f1d174"
+	},
+	"changelog": {
+		"added": [
+			"Kontaktpersoner med filter: hvert valg kan være egen knapp, ligge under Andre-knappen eller skjules.",
+			"Vis alle-knappen kan slås av, og teksten på Andre-knappen kan endres. Standard er «Andre henvendelser»."
+		]
+	}
+}
