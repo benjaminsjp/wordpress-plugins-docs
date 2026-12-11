@@ -1,0 +1,21 @@
+{
+	"$schema": "../../../../schemas/release.schema.json",
+	"releaseDate": "2026-12-11",
+	"channel": "stable",
+	"requirements": {
+		"wordpress": {
+			"min": "6.0"
+		},
+		"php": {
+			"min": "7.4"
+		}
+	},
+	"download": {
+		"sha256": "b92c0ebb1d5c7ffe492285cfe57c1bd2f6ac9970a0df71c0d9067a179b6d2d46"
+	},
+	"changelog": {
+		"added": [
+			"Kontaktpersoner med filter: velg hvilke kategorier som er med i Vis alle. Personer som bare har kategorier uten hake, vises ikke."
+		]
+	}
+}
