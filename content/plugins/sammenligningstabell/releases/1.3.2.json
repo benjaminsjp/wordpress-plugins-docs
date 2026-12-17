@@ -1,0 +1,30 @@
+{
+	"$schema": "../../../../schemas/release.schema.json",
+	"releaseDate": "2026-12-17",
+	"channel": "stable",
+	"requirements": {
+		"wordpress": {
+			"min": "6.4"
+		},
+		"php": {
+			"min": "8.1"
+		},
+		"flatsome": {
+			"min": "3.18.0"
+		}
+	},
+	"dependencies": [],
+	"download": {
+		"sha256": "d2e690270e93de979b28caf7af6fcb85f4c7a45591df6e4d0511bf11fc487cbe"
+	},
+	"changelog": {
+		"added": [
+			"Første dokumenterte versjon: tabeller med nivåer, rader med forklaring, fire celletyper, shortcode og UX Builder-element.",
+			"Valgfritt sticky tabellhode og kantlinje under tabellhodet."
+		],
+		"fixed": [
+			"UX Builder viser hver tabell bare én gang.",
+			"Sticky tabellhode står riktig på mobil."
+		]
+	}
+}

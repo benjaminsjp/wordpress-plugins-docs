@@ -69,6 +69,7 @@ describe("seed content", () => {
       "kafra-produktkatalog",
       "kontingentkalkulator",
       "lokale-tjenestesider",
+      "sammenligningstabell",
       "ux-select",
       "videogalleri",
       "wp-icons-flatsome",

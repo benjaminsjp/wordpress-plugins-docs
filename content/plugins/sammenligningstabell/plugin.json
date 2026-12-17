@@ -1,0 +1,15 @@
+{
+	"$schema": "../../../schemas/plugin.schema.json",
+	"name": "Sammenligningstabell",
+	"summary": "Tabeller som sammenligner nivåer (for eksempel forsikringer) med kolonner, utvidbare rader og horisontal scroll på mobil. Plasseres med shortcode eller i UX Builder.",
+	"versionScheme": "semver",
+	"status": "active",
+	"repository": {
+		"owner": "bli-synlig-plugins",
+		"repo": "sammenligningstabell",
+		"visibility": "public"
+	},
+	"tags": ["flatsome"],
+	"author": "benjamin",
+	"maintainer": "Bli Synlig"
+}
