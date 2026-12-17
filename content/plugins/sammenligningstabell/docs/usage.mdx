@@ -1,0 +1,259 @@
+### Kom i gang
+
+En sammenligningstabell består av tre deler:
+
+- **Nivåer** er kolonnene, for eksempel Basis, Standard og Premium.
+- **Rader** er det du sammenligner, for eksempel «Brann», «Vannskade» eller «Egenandel».
+- **Celler** er der en rad og et nivå møtes. Her viser du om noe er inkludert, ikke inkludert, et tillegg eller en tekst som en pris.
+
+Du finner alt under **Comparison tables** i sidemenyen i WordPress. Til venstre på siden ser du alle tabellene dine, knappen **New table** og **Settings**.
+
+<Callout title="Husk å lagre">
+  Endringer lagres ikke automatisk. Når du har endret noe, dukker det opp en linje nederst på skjermen med teksten «You have unsaved changes». Klikk **Save changes** for å lagre, eller **Reset** for å angre.
+</Callout>
+
+---
+
+### Opprett en tabell
+
+1. Gå til **Comparison tables**.
+2. Klikk **New table**. En ny, tom tabell åpnes.
+3. Skriv et navn i feltet **Title**, for eksempel «Bilforsikring 2027». Navnet vises bare i admin, ikke på nettsiden. Velg et navn som gjør tabellen lett å finne igjen.
+4. Legg til nivåer og rader (se under).
+5. Klikk **Save changes**.
+
+---
+
+### Nivåer (kolonner)
+
+Nivåene er kolonnene i tabellen. Rekkefølgen i listen er rekkefølgen på nettsiden, fra venstre mot høyre.
+
+#### Legg til et nivå
+
+1. Klikk **Add level** i boksen **Levels**.
+2. Skriv navnet i feltet **Level name**, for eksempel «Premium».
+3. Legg eventuelt til et bilde (se under).
+4. Gjenta for hvert nivå, og klikk **Save changes**.
+
+#### Bilde over nivånavnet (valgfritt)
+
+Du kan vise et lite bilde eller ikon over navnet i kolonnehodet.
+
+1. Klikk **Choose image** under feltet **Image**.
+2. Velg et bilde fra mediebiblioteket, eller last opp et nytt.
+3. Klikk **Use this image**.
+
+Bytt bilde med **Replace**, eller fjern det med **Remove**.
+
+PNG med gjennomsiktig bakgrunn fungerer rett ut av boksen. SVG gir skarpest resultat, men WordPress tillater ikke opplasting av SVG uten et eget plugin (se [Vanlige spørsmål](#vanlige-sporsmal-og-feilsoking)).
+
+> **Tips:** Kolonnehodet har farget bakgrunn. Som standard gjøres bildene hvite, slik at mørke ikoner syns. Dette kan slås av under **Settings → White level images**.
+
+---
+
+### Rader
+
+Hver rad er én ting du sammenligner. Klikk på en rad i boksen **Rows** for å åpne den og redigere innholdet.
+
+#### Legg til en rad
+
+1. Klikk **Add row** i boksen **Rows**.
+2. Skriv navnet i feltet **Row label**, for eksempel «Vannskade». Dette er teksten i første kolonne.
+3. Skriv eventuelt en forklaring i feltet **Explanation** (se under).
+4. Velg hva hvert nivå får under **Cell values** (se [Celletyper](#celletyper)).
+5. Klikk **Save changes**.
+
+<Callout title="Legg til nivåene først">
+  Cellene i en rad lages ut fra nivåene. Har tabellen ingen nivåer ennå, står det «Add a level first to fill in cells». Legg til nivåene før du fyller ut radene.
+</Callout>
+
+#### Forklaring
+
+Forklaringen vises når besøkende klikker på raden på nettsiden. Bruk den til detaljer som ikke får plass i tabellen, for eksempel hva som dekkes, unntak eller egenandel.
+
+Over tekstfeltet finner du knapper for enkel formatering:
+
+| Knapp (hold pekeren over for navnet) | Hva den gjør |
+| --- | --- |
+| Bold | Fet tekst |
+| Italic | Kursiv tekst |
+| Bulleted list | Punktliste |
+| Link | Lenke. Marker teksten, klikk knappen og lim inn adressen. |
+
+Rader uten forklaring kan ikke klikkes på nettsiden.
+
+---
+
+### Celletyper
+
+Under **Cell values** i en åpen rad har hvert nivå en nedtrekksliste. Velg hva nivået får for denne raden:
+
+| Valg | Slik ser det ut på nettsiden | Bruk når |
+| --- | --- | --- |
+| **Included (check)** | Avhuking ✓ | Nivået har dette. |
+| **Not included (cross)** | Kryss ✗ | Nivået har ikke dette. |
+| **Add-on** | En tekst, standard «Tillägg» | Kan kjøpes som tillegg. |
+| **Text / price** | Teksten du skriver | Pris eller beløp, som «250 000 kr». |
+| **Empty** | En strek, «—» | Raden gjelder ikke nivået. |
+
+Teksten for **Add-on** og **Empty** kan endres under Settings. Når du velger **Text / price**, dukker det opp et tekstfelt der du skriver teksten. Når du velger **Add-on**, kan du skrive en egen tekst som erstatter standardteksten for akkurat denne cellen. Lar du feltet stå tomt, brukes standardteksten fra Settings.
+
+#### Hurtigvalg med prikkene
+
+I raden (også når den er lukket) ser du én liten prikk per nivå. Prikkene viser hva hver celle er satt til. Klikk på en prikk for å bytte til neste type: avhuking, kryss, tillegg, tekst, tom. Hold musepekeren over en prikk for å se hvilket nivå den gjelder.
+
+Dette er raskeste måte å fylle ut en stor tabell på.
+
+---
+
+### Endre rekkefølge, duplisere og slette
+
+#### Rekkefølge
+
+Både nivåer og rader har pilknapper til høyre: **Move up** og **Move down**. Rekkefølgen i listen er rekkefølgen på nettsiden.
+
+#### Slette et nivå eller en rad
+
+Klikk **Delete** på nivået eller raden og bekreft. Det forsvinner fra listen med en gang, men slettes ikke for godt før du klikker **Save changes**. Ombestemmer du deg, klikker du **Reset**.
+
+#### Duplisere en tabell
+
+Under **Actions** klikker du **Duplicate table**. Du får en kopi med alle nivåer og rader, og kopien åpnes. Dette er nyttig når du skal lage en ny tabell som ligner en du har fra før.
+
+#### Slette en tabell
+
+Under **Actions** klikker du **Delete table** og bekrefter.
+
+<Callout variant="warning" title="Kan ikke angres">
+  Tabellen og alle radene slettes for godt. Sider som bruker tabellen, viser ingenting der tabellen sto.
+</Callout>
+
+---
+
+### Plassere tabellen på en side
+
+Du kan plassere tabellen med en shortcode eller med UX Builder i Flatsome. Resultatet er det samme.
+
+#### Med shortcode
+
+Hver tabell har sin egen shortcode. Du finner den i boksen **Shortcode** når tabellen er åpen.
+
+1. Klikk **Copy** ved siden av shortcoden.
+2. Åpne siden der tabellen skal vises.
+3. Lim inn shortcoden der du vil ha tabellen, for eksempel i en tekstblokk, en Shortcode-blokk eller et tekstelement i UX Builder.
+4. Oppdater siden.
+
+Shortcoden ser slik ut, der tallet er tabellens ID:
+
+```
+[sammenligningstabell id="12"]
+```
+
+Vil du style én bestemt tabell med egen CSS, kan du gi den en egen klasse:
+
+```
+[sammenligningstabell id="12" class="min-klasse"]
+```
+
+#### Med UX Builder (Flatsome)
+
+1. Åpne siden i UX Builder.
+2. Klikk **+** for å legge til et element.
+3. Velg **Comparison table** under kategorien **Content**.
+4. Velg tabellen i listen **Table**.
+5. Lagre siden med **Update** (eller **Publish** på en ny side).
+
+Under **Advanced** kan du legge til en egen CSS-klasse.
+
+---
+
+### Innstillinger
+
+Under **Comparison tables → Settings** bestemmer du hvordan alle tabellene ser ut. Innstillingene gjelder for alle tabeller på nettsiden. Husk **Save changes**.
+
+#### Farger
+
+Standardfargene har god kontrast og oppfyller kravene til universell utforming (WCAG AA). Tømmer du et fargefelt, går det tilbake til standard.
+
+| Innstilling | Hva den styrer |
+| --- | --- |
+| Header background | Bakgrunnen i nivåhodene og pilknappene |
+| Header text | Tekst og bilder i nivåhodene |
+| Check | Avhukingen |
+| Cross | Krysset |
+| Add-on | Tilleggsteksten |
+| Text values | Priser og tekst i cellene |
+| Body text | Radnavn og forklaringer |
+| Label column background | Bakgrunnen i første kolonne |
+| Cell background | Bakgrunnen i nivåcellene. Hvitt gir renest uttrykk. |
+| Header border | Kantlinjen under tabellhodet (når den er slått på) |
+| Row divider | Den tynne linjen mellom radene |
+
+> **Tips:** Sjekk at teksten fortsatt er lett å lese hvis du endrer fargene. Hvit tekst på lys bakgrunn blir vanskelig å se.
+
+#### Tekster
+
+- **Add-on label.** Teksten i celler satt til **Add-on**. Standard: «Tillägg».
+- **Empty cell text.** Teksten i celler satt til **Empty**. Standard: «—».
+- **Screen reader text: check.** Leses opp av skjermlesere for avhukingen. Vises ikke. Standard: «Ingår».
+- **Screen reader text: cross.** Leses opp av skjermlesere for krysset. Vises ikke. Standard: «Ingår inte».
+
+<Callout title="Bytt standardtekstene til norsk">
+  Standardtekstene er på svensk. På en norsk nettside bør du endre dem, for eksempel til «Tillegg», «Inkludert» og «Ikke inkludert».
+</Callout>
+
+#### Kolonner
+
+- **Visible columns on mobile.** Omtrent hvor mange nivåer som får plass på mobil før neste kolonne titter fram. Fra 1 til 6. Standard: 3.
+- **Visible columns on desktop.** Hvor mange nivåer som vises på PC før tabellen må scrolles. Fra 2 til 12. Standard: 6. Har tabellen færre nivåer, fyller den hele bredden.
+
+#### Utseende og tabellhode
+
+- **White level images.** Gjør bildene i nivåhodene hvite. Standard: på.
+- **Sticky header.** Holder nivåhodene øverst på skjermen mens du scroller forbi tabellen. Standard: av.
+- **Theme header selector.** Forteller hvor sidens faste meny er, slik at tabellhodet legger seg under den. Standardverdien passer Flatsome.
+- **Header bottom border.** Viser en kantlinje under nivåhodene. Fargen velges under Farger. Standard: av.
+- **Header border thickness (px).** Hvor tykk kantlinjen er, fra 1 til 10. Standard: 3.
+- **Corner radius (px).** Runder av hjørnene på tabellen, fra 0 til 24. Standard: 0 (rette hjørner).
+
+**Theme header selector** trenger du bare å endre hvis nettsiden ikke bruker Flatsome og har en meny som ligger fast øverst. Spør utvikleren hvis du er usikker.
+
+---
+
+### Vanlige spørsmål og feilsøking
+
+#### Jeg får ikke lastet opp SVG-bilder
+
+WordPress tillater ikke SVG-filer uten videre. Installer et plugin som gir SVG-støtte, for eksempel **Safe SVG**, eller bruk PNG med gjennomsiktig bakgrunn.
+
+#### Bildet i nivåhodet syns ikke, eller er bare en hvit firkant
+
+**White level images** gjør hele bildet hvitt. Det fungerer bare med bilder som har gjennomsiktig bakgrunn (PNG eller SVG). Bruker du JPG eller bilde med farget bakgrunn, slår du av **White level images** under Settings.
+
+#### Sticky header virker ikke
+
+Tabellhodet kan ikke stå fast hvis tabellen ligger inne i en seksjon, rad eller kolonne som skjuler innhold som går utenfor (i CSS: `overflow: hidden` eller `overflow: auto`). Prøv å flytte tabellen ut av slike elementer, eller be utvikleren fjerne innstillingen.
+
+Sjekk også at **Sticky header** er slått på og lagret under Settings.
+
+#### Tabellhodet legger seg bak menyen øverst på siden
+
+Pluginet må vite hvor sidens faste meny er. Med Flatsome fungerer standardverdien i **Theme header selector**. Med et annet tema må feltet peke på temaets meny. Be utvikleren om riktig verdi.
+
+#### Tabellen vises ikke på siden
+
+- Sjekk at shortcoden har riktig ID. Kopier den på nytt fra tabellen med **Copy**.
+- Sjekk at du har klikket **Save changes** på tabellen og **Oppdater** på siden.
+- Er tabellen slettet, vises ingenting. Velg en annen tabell eller lag en ny.
+
+#### Jeg finner ikke Comparison table i UX Builder
+
+UX Builder-elementet krever Flatsome-temaet. Bruk shortcoden hvis nettsiden har et annet tema.
+
+#### Endringene mine forsvant
+
+Endringer lagres først når du klikker **Save changes**. Lukker du siden før det, går de tapt. Får du feilmeldingen «The changes were not saved», sjekk internettforbindelsen og klikk **Try again**.
+
+#### Kan jeg ha forskjellige farger på forskjellige tabeller?
+
+Nei, fargene under Settings gjelder alle tabellene. Trenger én tabell et annet utseende, kan utvikleren gi den en egen klasse med `class="…"` i shortcoden eller under **Advanced** i UX Builder.
