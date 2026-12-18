@@ -6,6 +6,8 @@ En sammenligningstabell består av tre deler:
 - **Rader** er det du sammenligner, for eksempel «Brann», «Vannskade» eller «Egenandel».
 - **Celler** er der en rad og et nivå møtes. Her viser du om noe er inkludert, ikke inkludert, et tillegg eller en tekst som en pris.
 
+Tabellen kan vises på to måter på nettsiden. **Scroll-tabell** viser alle nivåene side om side, og kan sveipes sidelengs når de ikke får plass. **Faner (tabs)** viser ett nivå om gangen, og den besøkende bytter nivå med fanene øverst. Du lager tabellen på samme måte uansett, og velger visning etterpå (se [Velg visning: scroll-tabell eller faner](#velg-visning-scroll-tabell-eller-faner)).
+
 Du finner alt under **Comparison tables** i sidemenyen i WordPress. Til venstre på siden ser du alle tabellene dine, knappen **New table** og **Settings**.
 
 <Callout title="Husk å lagre">
@@ -18,7 +20,7 @@ Du finner alt under **Comparison tables** i sidemenyen i WordPress. Til venstre 
 
 1. Gå til **Comparison tables**.
 2. Klikk **New table**. En ny, tom tabell åpnes.
-3. Skriv et navn i feltet **Title**, for eksempel «Bilforsikring 2027». Navnet vises bare i admin, ikke på nettsiden. Velg et navn som gjør tabellen lett å finne igjen.
+3. Skriv et navn i feltet **Title**, for eksempel «Bilforsikring 2027». Velg et navn som gjør tabellen lett å finne igjen. I scroll-tabellen vises navnet bare i admin. I fanevisningen vises det som overskrift over fanene, med mindre du skrur det av (se [Innstillinger](#innstillinger)).
 4. Legg til nivåer og rader (se under).
 5. Klikk **Save changes**.
 
@@ -26,7 +28,7 @@ Du finner alt under **Comparison tables** i sidemenyen i WordPress. Til venstre 
 
 ### Nivåer (kolonner)
 
-Nivåene er kolonnene i tabellen. Rekkefølgen i listen er rekkefølgen på nettsiden, fra venstre mot høyre.
+Nivåene er kolonnene i tabellen. I fanevisningen blir hvert nivå en fane. Rekkefølgen i listen er rekkefølgen på nettsiden, fra venstre mot høyre.
 
 #### Legg til et nivå
 
@@ -149,6 +151,25 @@ Shortcoden ser slik ut, der tallet er tabellens ID:
 [sammenligningstabell id="12"]
 ```
 
+Du kan legge til valg i shortcoden for å overstyre innstillingene for akkurat denne tabellen:
+
+| Valg | Hva det gjør |
+| --- | --- |
+| `layout="tabs"` | Viser tabellen med faner |
+| `layout="scroll"` | Viser scroll-tabellen |
+| `layout="responsive"` | Faner på små skjermer, scroll-tabell på store |
+| `breakpoint="700"` | Skjermbredden i px der responsiv visning bytter |
+| `tabbar="scroll"` | Fanelinjen kan sveipes sidelengs |
+| `tabbar="wrap"` | Fanene brytes over flere linjer |
+| `title="hide"` | Skjuler tittelen over fanene |
+| `title="show"` | Viser tittelen over fanene |
+
+Eksempel med responsiv visning som bytter ved 700 px:
+
+```
+[sammenligningstabell id="12" layout="responsive" breakpoint="700"]
+```
+
 Vil du style én bestemt tabell med egen CSS, kan du gi den en egen klasse:
 
 ```
@@ -163,7 +184,50 @@ Vil du style én bestemt tabell med egen CSS, kan du gi den en egen klasse:
 4. Velg tabellen i listen **Table**.
 5. Lagre siden med **Update** (eller **Publish** på en ny side).
 
+Elementet har flere valg. Lar du dem stå på «Default (from Settings)» eller tomme, brukes innstillingene fra Settings.
+
+- **Layout.** Scroll-tabell, faner eller responsiv.
+- **Switch at screen width (px).** Brukes bare med responsiv visning. Tomt felt bruker tallet fra Settings.
+- **Tab bar (tabs).** Om fanelinjen scroller sidelengs eller brytes over flere linjer når fanene ikke får plass.
+- **Title (tabs).** Vis eller skjul tittelen over fanene.
+
 Under **Advanced** kan du legge til en egen CSS-klasse.
+
+---
+
+### Velg visning: scroll-tabell eller faner
+
+Den samme tabellen kan vises på tre måter. Du trenger ikke lage tabellen på nytt for å bytte.
+
+| Visning | Slik ser det ut |
+| --- | --- |
+| **Scroll table** | Alle nivåene side om side. Sveip sidelengs på mobil. |
+| **Tabs** | Én fane per nivå. Radene viser valgt nivå. |
+| **Tabs on small screens, scroll table on large** | Faner på mobil, scroll-tabell på PC. |
+
+Faner passer godt på mobil og når tabellen har mange nivåer. Scroll-tabellen er best når de besøkende skal sammenligne nivåene direkte.
+
+I fanevisningen ser radene ut som i scroll-tabellen: avhuking, kryss, tillegg og tekst. Klikk på en rad for å lese forklaringen. Besøkende kan også bytte fane med piltastene.
+
+#### Standardvisning for alle tabeller
+
+1. Gå til **Comparison tables → Settings**.
+2. Velg visning i **Default layout**.
+3. Velger du den responsive visningen, kan du endre **Switch at screen width (px)**. Skjermer smalere enn dette tallet får faner, bredere skjermer får scroll-tabell. Standard er 768, som omtrent tilsvarer et nettbrett på høykant.
+4. Klikk **Save changes**.
+
+#### Annen visning for én tabell
+
+Vil du at én tabell skal vises annerledes enn standarden, velger du det der du plasserer tabellen:
+
+- **I UX Builder:** Velg i listen **Layout** på elementet. «Default (from Settings)» bruker standarden.
+- **Med shortcode:** Legg til `layout="tabs"`, `layout="scroll"` eller `layout="responsive"`.
+
+Se [Plassere tabellen på en side](#plassere-tabellen-pa-en-side) for alle valgene.
+
+<Callout title="Sticky header gjelder bare scroll-tabellen">
+  Innstillingen **Sticky header** påvirker ikke fanevisningen.
+</Callout>
 
 ---
 
@@ -191,6 +255,18 @@ Standardfargene har god kontrast og oppfyller kravene til universell utforming (
 
 > **Tips:** Sjekk at teksten fortsatt er lett å lese hvis du endrer fargene. Hvit tekst på lys bakgrunn blir vanskelig å se.
 
+#### Farger for faner
+
+Fanevisningen har egne farger i kortet **Tabs colors**. Tømmer du et felt, går det tilbake til standard.
+
+- **Tabs: card background.** Bakgrunnen i boksen rundt fanevisningen.
+- **Tabs: tab bar.** Bakgrunnen bak fanene.
+- **Tabs: tab text.** Teksten på fanene som ikke er valgt. Radnavnene bruker Body text.
+- **Tabs: active tab.** Bakgrunnen på valgt fane.
+- **Tabs: active tab text.** Teksten på valgt fane.
+- **Tabs: check.** Avhuking og verdier i radene.
+- **Tabs: dividers.** Linjene mellom radene og kanten rundt boksen.
+
 #### Tekster
 
 - **Add-on label.** Teksten i celler satt til **Add-on**. Standard: «Tillägg».
@@ -207,10 +283,18 @@ Standardfargene har god kontrast og oppfyller kravene til universell utforming (
 - **Visible columns on mobile.** Omtrent hvor mange nivåer som får plass på mobil før neste kolonne titter fram. Fra 1 til 6. Standard: 3.
 - **Visible columns on desktop.** Hvor mange nivåer som vises på PC før tabellen må scrolles. Fra 2 til 12. Standard: 6. Har tabellen færre nivåer, fyller den hele bredden.
 
+#### Visning og faner
+
+- **Default layout.** Standardvisning for alle tabeller: **Scroll table**, **Tabs** eller **Tabs on small screens, scroll table on large**. Standard: Scroll table.
+- **Switch at screen width (px).** Brukes av den responsive visningen. Smalere skjermer får faner, bredere får scroll-tabell. Fra 320 til 1600. Standard: 768.
+- **Tabs: when they do not fit.** Hva fanelinjen gjør når fanene ikke får plass: **Scroll sideways** (sveip sidelengs) eller **Wrap onto several lines** (flere linjer). Standard: Scroll sideways.
+- **Tabs: card box.** Legger fanevisningen i en boks med avrundede hjørner, tynn kant og myk skygge. Standard: på.
+- **Tabs: show table title.** Viser tabellens navn (feltet Title) som overskrift over fanene. Standard: på.
+
 #### Utseende og tabellhode
 
 - **White level images.** Gjør bildene i nivåhodene hvite. Standard: på.
-- **Sticky header.** Holder nivåhodene øverst på skjermen mens du scroller forbi tabellen. Standard: av.
+- **Sticky header.** Holder nivåhodene øverst på skjermen mens du scroller forbi tabellen. Gjelder bare scroll-tabellen. Standard: av.
 - **Theme header selector.** Forteller hvor sidens faste meny er, slik at tabellhodet legger seg under den. Standardverdien passer Flatsome.
 - **Header bottom border.** Viser en kantlinje under nivåhodene. Fargen velges under Farger. Standard: av.
 - **Header border thickness (px).** Hvor tykk kantlinjen er, fra 1 til 10. Standard: 3.
@@ -253,6 +337,14 @@ UX Builder-elementet krever Flatsome-temaet. Bruk shortcoden hvis nettsiden har 
 #### Endringene mine forsvant
 
 Endringer lagres først når du klikker **Save changes**. Lukker du siden før det, går de tapt. Får du feilmeldingen «The changes were not saved», sjekk internettforbindelsen og klikk **Try again**.
+
+#### Tabellen viser faner på mobil, men scroll-tabell på PC (eller omvendt)
+
+Da bruker tabellen den responsive visningen. Vil du ha samme visning overalt, velger du **Scroll table** eller **Tabs** i **Default layout**, eller på selve elementet. Vil du bare flytte grensen, endrer du **Switch at screen width (px)**.
+
+#### Feil tittel over fanene, eller jeg vil ikke ha tittel
+
+Tittelen over fanene er navnet i feltet **Title** på tabellen. Endre det der, eller skjul tittelen med **Tabs: show table title** under Settings. For én tabell kan du bruke `title="hide"` i shortcoden eller **Title (tabs)** i UX Builder.
 
 #### Kan jeg ha forskjellige farger på forskjellige tabeller?
 
