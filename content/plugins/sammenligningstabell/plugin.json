@@ -1,7 +1,7 @@
 {
 	"$schema": "../../../schemas/plugin.schema.json",
 	"name": "Sammenligningstabell",
-	"summary": "Tabeller som sammenligner nivåer (for eksempel forsikringer) med kolonner, utvidbare rader og horisontal scroll på mobil. Plasseres med shortcode eller i UX Builder.",
+	"summary": "Tabeller som sammenligner nivåer (for eksempel forsikringer) som scroll-tabell eller med faner, med utvidbare rader. Plasseres med shortcode eller i UX Builder.",
 	"versionScheme": "semver",
 	"status": "active",
 	"repository": {

@@ -1,0 +1,28 @@
+{
+	"$schema": "../../../../schemas/release.schema.json",
+	"releaseDate": "2026-12-18",
+	"channel": "stable",
+	"requirements": {
+		"wordpress": {
+			"min": "6.4"
+		},
+		"php": {
+			"min": "8.1"
+		},
+		"flatsome": {
+			"min": "3.18.0"
+		}
+	},
+	"dependencies": [],
+	"download": {
+		"sha256": "5f5f4e2845d5187d41f363905b039ffe1d8a1eee27fb01a245b9bb3e77105305"
+	},
+	"changelog": {
+		"added": [
+			"Ny visning med faner (tabs): ett nivå per fane, og radene viser verdien for valgt nivå.",
+			"Responsiv visning: faner på små skjermer og scroll-tabell på store, med valgfritt brytpunkt (standard 768 px).",
+			"Settings: Default layout, eget fargekort «Tabs colors», kortboks av/på, tabelltittel over fanene og valg for om fanelinjen scroller eller brytes over flere linjer.",
+			"Shortcode og UX Builder: layout, breakpoint, tabbar og title kan settes per tabell."
+		]
+	}
+}
